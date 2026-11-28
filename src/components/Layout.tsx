@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { PenTool, Menu, X } from 'lucide-react';
+import AnalyticsConsent from './AnalyticsConsent';
 
 
 export default function Layout() {
@@ -159,6 +160,7 @@ export default function Layout() {
           </nav>
         )}
       </header>
+      <AnalyticsConsent />
       
       <main ref={mainContentRef} id="main-content" className={`flex-1 flex flex-col relative w-full h-full`} tabIndex={-1}>
         <Outlet />
@@ -226,6 +228,7 @@ export default function Layout() {
                   <li><Link to="/sobre-nosotros" className="hover:text-[#4F46E5]">Sobre Nosotros</Link></li>
                   <li><Link to="/contacto" className="hover:text-[#4F46E5]">Contacto</Link></li>
                   <li><Link to="/politica-de-privacidad" className="hover:text-[#4F46E5]">Privacidad</Link></li>
+                  <li><button type="button" onClick={() => { window.dispatchEvent(new Event("lettering-analytics-settings")); window.scrollTo({ top: 0, behavior: "auto" }); }} className="hover:text-[#4F46E5] text-left">Preferencias de analítica</button></li>
                   <li><Link to="/terminos-y-condiciones" className="hover:text-[#4F46E5]">Términos</Link></li>
                   <li><a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="hover:text-[#4F46E5] text-xs text-gray-400">llms.txt (interoperabilidad)</a></li>
                 </ul>
