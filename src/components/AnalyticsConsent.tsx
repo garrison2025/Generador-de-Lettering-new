@@ -52,7 +52,6 @@ function startAnalytics() {
     document.head.appendChild(script);
   }
   if (lastPage === page) return;
-  googleTag('set', { page_location: page, page_referrer: referrer });
   googleTag('event', 'page_view', { send_to: ID, page_location: page, page_referrer: referrer });
   lastPage = page;
   previousPage = window.location.origin + window.location.pathname;
