@@ -10,60 +10,52 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Read public HTTP responses
+      - name: Verify released production HTML and crawler responses
         run: |
           python - <<'PY'
           import urllib.request, urllib.error, concurrent.futures, re, json, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
           site='https://generadordelettering.org'
-          agents=['Mozilla/5.0','Googlebot','bingbot','OAI-SearchBot','ChatGPT-User','Claude-SearchBot','PerplexityBot']
-          def get(path,ua='Mozilla/5.0'):
+          routes=["/","/herramientas","/herramientas/creador-de-lettering","/herramientas/conversor-letras-bonitas","/herramientas/generador-de-nombres-para-instagram","/herramientas/generador-de-nombres-para-free-fire","/editor","/plantillas","/herramientas/paletas-de-color","/herramientas/combinador-de-fuentes","/herramientas/plantillas-practica","/herramientas/conversor-texto","/herramientas/letras-azules","/herramientas/letras-free-fire","/herramientas/letras-tiktok","/generador-de-letras-goticas","/generador-de-letras-cursivas","/letras-para-instagram","/letras-para-tatuajes","/blog","/blog/mejores-nombres-insanos-free-fire","/blog/biografia-tiktok-aesthetic-dark","/blog/letras-invisibles-espacios-guia-redes-sociales","/blog/diferencias-lettering-caligrafia-tipografia","/blog/fuentes-aesthetic-para-copiar-y-pegar-instagram","/blog/como-comprobar-letras-unicode-copiar-pegar","/blog/lettering-digital-tres-estilos-paso-a-paso","/blog/plan-practica-lettering-siete-dias","/sobre-nosotros","/contacto","/politica-de-privacidad","/terminos-y-condiciones","/herramientas/simbolos-para-free-fire","/herramientas/letras-pequenas-para-free-fire","/herramientas/descripcion-free-fire","/aesthetic-bio-maker"]
+          browser='Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'
+          google='Googlebot'
+          agents=[browser,google,'bingbot','OAI-SearchBot','ChatGPT-User','Claude-SearchBot','PerplexityBot']
+          def get(path,ua=browser):
               try:
-                  r=urllib.request.urlopen(urllib.request.Request(site+path,headers={'User-Agent':ua,'Cache-Control':'no-cache'}),timeout=15)
-                  data=r.read().decode('utf-8','replace')
-                  return {'path':path,'ua':ua,'status':r.status,'url':r.url,'contentType':r.headers.get('Content-Type'),'xrobots':r.headers.get('X-Robots-Tag'),'cfMitigated':r.headers.get('cf-mitigated'),'body':data}
+                  with urllib.request.urlopen(urllib.request.Request(site+path,headers={'User-Agent':ua,'Cache-Control':'no-cache'}),timeout=15) as r:
+                      return {'path':path,'ua':ua,'status':r.status,'url':r.url,'type':r.headers.get('Content-Type'),'xrobots':r.headers.get('X-Robots-Tag'),'challenge':r.headers.get('cf-mitigated'),'body':r.read().decode('utf8','replace')}
               except urllib.error.HTTPError as e:
-                  return {'path':path,'ua':ua,'status':e.code,'cfMitigated':e.headers.get('cf-mitigated'),'body':e.read(300).decode('utf8','replace')}
-              except Exception as e: return {'path':path,'ua':ua,'error':str(e),'body':''}
-          def print_result(r,show=False):
+                  return {'path':path,'ua':ua,'status':e.code,'challenge':e.headers.get('cf-mitigated'),'body':''}
+              except Exception as e:return {'path':path,'ua':ua,'error':str(e),'body':''}
+          class Tags(HTMLParser):
+              def __init__(self):super().__init__();self.canonical=[];self.h1=0;self.robots=[];self.lang=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='html':self.lang=a.get('lang')
+                  if tag=='h1':self.h1+=1
+                  if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+                  if tag=='meta' and a.get('name')=='robots':self.robots.append(a.get('content',''))
+          def line(kind,r):print(kind+' '+json.dumps(r,ensure_ascii=False))
+          def summarize(r,kind):
               body=r.pop('body','')
-              if show:r['excerpt']=body[:5000]
-              else:r.update({'bytes':len(body),'h1':bool(re.search(r'<h1\\b',body,re.I)),'canonical':bool(re.search(r'<link[^>]+rel=["\']canonical["\']',body,re.I)),'noindex':bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex',body,re.I)),'adsense':'adsbygoogle.js' in body,'newGeo':('Respuesta rápida' in body or 'Quick answer' in body)})
-              print('HTTP_RESULT '+json.dumps(r,ensure_ascii=False))
-              return body
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              for r in pool.map(lambda ua:get('/robots.txt',ua),agents): print_result(r,True)
-              for r in pool.map(lambda ua:get('/',ua),agents): print_result(r)
-          r=get('/sitemap.xml'); body=r['body']; print_result(r)
-          urls=[]
-          try:
-              root=ET.fromstring(body)
-              urls=[x.text for x in root.findall('{*}url/{*}loc') if x.text]
-              print('SITEMAP_URLS '+json.dumps(urls))
-          except Exception as e:print('SITEMAP_ERROR '+str(e))
+              if r.get('status')==200 and 'text/html' in (r.get('type') or ''):
+                  p=Tags();p.feed(body);r.update({'h1':p.h1,'canonical':p.canonical,'metaRobots':p.robots,'lang':p.lang,'newGeo':('Respuesta rápida' in body or 'Quick answer' in body),'appSchema':'WebApplication' in body,'adsense':body.count('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),'oldAdLoader':any(x in body for x in ['n6wxm.com','profitableratecpmnetwork.com'])})
+              line(kind,r)
+              return r,body
+          for ua in agents:
+              r=get('/robots.txt',ua);body=r.pop('body');r['newPolicy']='User-agent: OAI-SearchBot' in body;r['allowAll']='User-agent: *\nAllow: /' in body;r['robotsText']=body[:2000] if ua==browser else '';line('ROBOTS',r)
+              summarize(get('/',ua),'AGENT_HOME')
+          for ua in [browser,google]:
+              r=get('/sitemap.xml',ua);body=r.pop('body');found=[]
+              try:found=[e.text for e in ET.fromstring(body).findall('{*}url/{*}loc')]
+              except Exception:pass
+              r['count']=len(found);r['expectedExactSet']=set(found)=={site+p for p in routes};line('SITEMAP',r)
           for path in ['/llms.txt','/llms-full.txt','/ads.txt']:
-              r=get(path); data=r['body']; print_result(r,path=='/ads.txt')
-              if path!=' /ads.txt':print('INDEX_COVERAGE '+json.dumps({'path':path,'sitemap':len(urls),'covered':sum(url in data for url in urls)}))
-          paths=[u[len(site):] or '/' for u in urls if u.startswith(site+'/')]
+              r=get(path);body=r.pop('body');found=set(re.findall(r'https://generadordelettering[.]org(?:/[^\s)\]]*)?',body));found={u if u!=site else site+'/' for u in found}
+              if path=='/ads.txt':r['correctPublisher']='google.com, pub-1528586776567779, DIRECT, f08c47fec0942fa0' in body
+              else:r['exactCoverage']=sum(site+p in found for p in routes);r['total']=len(routes)
+              line('PUBLIC_FILE',r)
+          def check(path):return get(path,google)
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              for r in pool.map(get,paths): print_result(r)
+              for r in pool.map(check,routes):summarize(r,'ROUTE')
           PY
-  lab:
-    if: github.head_ref == 'audit/seo-geo-production-20261201'
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Mobile Lighthouse (ads blocked for synthetic test)
-        run: |
-          mkdir -p /tmp/lh
-          npm install --prefix /tmp/lh lighthouse@13.5.0 --ignore-scripts --no-fund --no-audit
-          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v google-chrome-stable)"
-          for route in / /herramientas/conversor-texto /herramientas/letras-free-fire; do
-            key="$(echo "$route" | tr '/' '_')"
-            /tmp/lh/node_modules/.bin/lighthouse "https://generadordelettering.org$route" --only-categories=performance,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --blocked-url-patterns="*googlesyndication.com*" "*doubleclick.net*" "*googleadservices.com*" --output=json --output-path="/tmp/lh/$key.json" --quiet || true
-            if [ -f "/tmp/lh/$key.json" ]; then
-              node -e 'const r=require(process.argv[1]);const keys=["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"];console.log("LIGHTHOUSE_RESULT "+JSON.stringify({url:r.finalDisplayedUrl,version:r.lighthouseVersion,error:r.runtimeError,scores:Object.fromEntries(Object.entries(r.categories||{}).map(([k,v])=>[k,v.score])),metrics:Object.fromEntries(keys.map(k=>[k,r.audits?.[k]?.numericValue])),opportunities:Object.entries(r.audits||{}).filter(([k,v])=>v.score!==null&&v.score<0.9&&v.details?.type==="opportunity").map(([k,v])=>({id:k,title:v.title,ms:v.details.overallSavingsMs}))}))' "/tmp/lh/$key.json"
-            else echo "LIGHTHOUSE_ERROR $route"; fi
-          done
