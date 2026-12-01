@@ -1,8 +1,9 @@
 # Generador de Lettering y Conversor de Letras Bonitas
 > Archivo opcional de interoperabilidad para sistemas que decidan leer llms.txt. No es un requisito de Google Search ni una directiva de indexación o ranking.
-> Herramientas gratuitas en español para lettering digital, caracteres Unicode, nombres para redes sociales y nicks de videojuegos.
+> Herramientas gratuitas principalmente en español (Aesthetic Bio Maker en inglés) para lettering digital, caracteres Unicode, nombres para redes sociales y nicks de videojuegos.
 
 ## Herramientas
+- [Inicio](https://generadordelettering.org/): Generador visual de lettering y acceso a herramientas.
 - [Centro de Herramientas](https://generadordelettering.org/herramientas): Índice de generadores, conversores y recursos del sitio.
 - [Creador de Lettering Digital](https://generadordelettering.org/herramientas/creador-de-lettering): Editor visual para crear composiciones tipográficas con fuentes, colores, sombras, bordes y fondos.
 - [Conversor de Letras Bonitas](https://generadordelettering.org/herramientas/conversor-letras-bonitas): Convierte texto en variantes Unicode cursivas, góticas, decoradas y aesthetic para copiar y pegar.
@@ -18,6 +19,11 @@
 - [Editor de Lettering](https://generadordelettering.org/editor): Editor visual basado en canvas con exportación PNG, JPG y WEBP.
 - [Plantillas](https://generadordelettering.org/plantillas): Configuraciones prediseñadas para iniciar composiciones rápidamente.
 
+- [Símbolos para Free Fire](https://generadordelettering.org/herramientas/simbolos-para-free-fire): Busca coronas, corazones, alas y otros signos; combina varios caracteres y copia el apodo. La aceptación depende del juego.
+- [Letras Pequeñas para Free Fire](https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire): Convierte una etiqueta a superíndice o Small Caps, conserva el apodo principal y compara cinco posiciones. No todos los caracteres tienen equivalente.
+- [Descripciones para Free Fire](https://generadordelettering.org/herramientas/descripcion-free-fire): Edita firmas, símbolos y códigos de color; copia el texto original. La simulación no garantiza que el juego acepte los códigos.
+- [Aesthetic Bio Maker (English)](https://generadordelettering.org/aesthetic-bio-maker): Create three complete editable bios with a local template engine, choose a mood and copy the result; no AI service or account is needed.
+
 ## Landing Pages
 - [Generador de Letras Góticas](https://generadordelettering.org/generador-de-letras-goticas)
 - [Generador de Letras Cursivas](https://generadordelettering.org/generador-de-letras-cursivas)
@@ -25,11 +31,16 @@
 - [Letras para Tatuajes](https://generadordelettering.org/letras-para-tatuajes)
 
 ## Guías
+- [Blog](https://generadordelettering.org/blog): Índice de tutoriales.
 - [Diferencias entre Lettering, Caligrafía y Tipografía](https://generadordelettering.org/blog/diferencias-lettering-caligrafia-tipografia)
 - [Nombres para Free Fire](https://generadordelettering.org/blog/mejores-nombres-insanos-free-fire)
 - [Bio TikTok Aesthetic Dark](https://generadordelettering.org/blog/biografia-tiktok-aesthetic-dark)
 - [Fuentes Aesthetic para Instagram](https://generadordelettering.org/blog/fuentes-aesthetic-para-copiar-y-pegar-instagram)
 - [Espacios Invisibles Unicode](https://generadordelettering.org/blog/letras-invisibles-espacios-guia-redes-sociales)
+
+- [Cómo comprobar letras Unicode](https://generadordelettering.org/blog/como-comprobar-letras-unicode-copiar-pegar): Compara caracteres y examina puntos de código y unidades UTF-16.
+- [Lettering digital: tres estilos paso a paso](https://generadordelettering.org/blog/lettering-digital-tres-estilos-paso-a-paso): Ejercicio práctico con tres diseños originales.
+- [Plan de práctica de lettering de siete días](https://generadordelettering.org/blog/plan-practica-lettering-siete-dias): Ejercicios originales y hojas de práctica.
 
 ## Información del sitio
 - [Sobre Nosotros](https://generadordelettering.org/sobre-nosotros)

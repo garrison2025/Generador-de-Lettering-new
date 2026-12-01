@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { SEO } from '../components/SEO';
+import { GeoAnswerBlock } from '../components/GeoAnswerBlock';
 import { FreeFireTool, CopyButton, CharacterCount, fieldClass } from '../components/FreeFireTool';
 import { DESCRIPTION_TEMPLATES, descriptionParts } from '../data/freeFireTools';
 
@@ -23,7 +24,7 @@ export default function DescripcionFreeFire() {
     });
   }
   return <>
-    <SEO title="Descripciones para Free Fire para Copiar y Pegar | Editor" description="Personaliza descripciones para Free Fire: plantillas de firmas, códigos de color, símbolos y contador. Edita tu perfil y copia el texto completo." canonical="https://generadordelettering.org/herramientas/descripcion-free-fire" />
+    <SEO title="Descripciones para Free Fire para Copiar y Pegar | Editor" description="Personaliza descripciones para Free Fire: plantillas de firmas, códigos de color, símbolos y contador. Edita tu perfil y copia el texto completo." canonical="https://generadordelettering.org/herramientas/descripcion-free-fire" type="webapp" jsonSchema={{"@context":"https://schema.org","@type":"WebApplication","name":"Descripciones para Free Fire","url":"https://generadordelettering.org/herramientas/descripcion-free-fire","description":"Personaliza una firma con texto, símbolos y códigos de color, compara la vista previa y copia el texto original con sus códigos.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}} />
     <FreeFireTool title="Descripciones para Free Fire para Copiar y Pegar" intro="Elige una firma, cambia su mensaje y añade códigos de color. El editor copia el texto original con sus códigos y saltos de línea.">
       <section className="bg-gray-50 border rounded-2xl p-4 md:p-6">
         <label htmlFor="description-editor" className="block font-bold mb-2">Tu descripción</label>
@@ -44,6 +45,7 @@ export default function DescripcionFreeFire() {
         <label htmlFor="description-style" className="block mb-2">Estilo</label><select id="description-style" value={style} onChange={e => setStyle(e.target.value)} className={fieldClass}>{['Todos', ...new Set(DESCRIPTION_TEMPLATES.map(item => item.style))].map(item => <option key={item}>{item}</option>)}</select>
         <div className="grid md:grid-cols-2 gap-3 mt-4">{DESCRIPTION_TEMPLATES.filter(item => style === 'Todos' || item.style === style).map(item => <article key={item.text} className="border rounded-xl p-4"><h3 className="font-bold">{item.style}</h3><p className="my-3 break-words">{descriptionParts(item.text).map(part => part.text).join('')}</p><div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl border px-4 py-3" onClick={() => setText(item.text)}>Usar plantilla</button><CopyButton text={item.text} /></div></article>)}</div>
       </section>
+      <GeoAnswerBlock id="descripcion-free-fire" answer="Personaliza una firma con texto, símbolos y códigos de color, compara la vista previa y copia el texto original con sus códigos." limitation="La vista previa es una simulación; los límites y la interpretación de códigos dependen del juego." />
       <section className="space-y-3 mt-8 text-gray-700"><h2 className="text-2xl font-bold text-gray-900">Cómo preparar tu descripción</h2>
         <p>Elige Minimal para empezar con «Menos ruido. Más estrategia.». Coloca el cursor antes de una palabra e inserta un código de color: [FFD700] sugiere dorado y [FFFFFF] blanco. El color se aplica al texto que sigue hasta el próximo código.</p>
         <p>El botón de copiar conserva los corchetes. Si el juego los muestra literalmente, quítalos y utiliza la firma sin color. Los códigos mal escritos se mantienen visibles para que puedas corregirlos; nunca ejecutamos el contenido como HTML.</p>

@@ -100,6 +100,10 @@ const blogSourceRequiredUrls = new Set([
 ]);
 
 const schemaRequiredUrls = new Set([
+  'https://generadordelettering.org/herramientas/simbolos-para-free-fire',
+  'https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire',
+  'https://generadordelettering.org/herramientas/descripcion-free-fire',
+  'https://generadordelettering.org/aesthetic-bio-maker',
   'https://generadordelettering.org/',
   'https://generadordelettering.org/editor',
   'https://generadordelettering.org/herramientas/creador-de-lettering',
@@ -209,6 +213,17 @@ for (const htmlFile of htmlFiles) {
   }
   if (schemaRequiredUrls.has(canonical)) {
     assert(schemaMatches.length > 0, `Expected prerendered JSON-LD for ${canonical}`);
+  }
+
+  const newToolUrls = new Set(["https://generadordelettering.org/herramientas/simbolos-para-free-fire","https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire","https://generadordelettering.org/herramientas/descripcion-free-fire","https://generadordelettering.org/aesthetic-bio-maker"]);
+  if (newToolUrls.has(canonical)) {
+    const english = canonical.endsWith('/aesthetic-bio-maker');
+    const lang = english ? 'en' : 'es';
+    const locale = english ? 'en_US' : 'es_ES';
+    const appSchema = parsedSchemas.find(schema => schema?.['@type'] === 'WebApplication');
+    assert(appSchema?.url === canonical && appSchema?.inLanguage === lang, `New tool must expose canonical, language-specific WebApplication: ${canonical}`);
+    assert(html.includes(`<html lang="${lang}"`) && html.includes(`property="og:locale" content="${locale}"`), `Raw HTML language/locale mismatch: ${canonical}`);
+    assert(html.includes(english ? 'Quick answer' : 'Respuesta rápida') && html.includes(english ? 'Limitation:' : 'Límite:'), `New tool lacks a visible answer and limitation: ${canonical}`);
   }
 
   if (geoAnswerRequiredUrls.has(canonical)) {

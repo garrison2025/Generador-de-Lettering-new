@@ -1,7 +1,7 @@
 # Generador de Lettering - Documentación para sistemas de IA
 
 > Archivo opcional de interoperabilidad. No es un requisito de Google Search ni una directiva de indexación o ranking.
-> Resumen factual de Generador de Lettering (https://generadordelettering.org), un sitio en español con herramientas de lettering digital, conversión Unicode y personalización de texto.
+> Resumen factual de Generador de Lettering (https://generadordelettering.org), un sitio principalmente en español, con una herramienta de biografías en inglés y herramientas de lettering digital, conversión Unicode y personalización de texto.
 
 ## Qué ofrece el sitio
 
@@ -65,6 +65,26 @@ URL: https://generadordelettering.org/herramientas/combinador-de-fuentes
 
 Muestra parejas de tipografías y ejemplos de jerarquía para ayudar a comparar combinaciones de títulos y texto.
 
+### Símbolos para Free Fire
+URL: https://generadordelettering.org/herramientas/simbolos-para-free-fire
+
+Busca coronas, corazones, alas y otros signos; combina varios caracteres y copia el apodo. La aceptación depende del juego.
+
+### Letras Pequeñas para Free Fire
+URL: https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire
+
+Convierte una etiqueta a superíndice o Small Caps, conserva el apodo principal y compara cinco posiciones. No todos los caracteres tienen equivalente.
+
+### Descripciones para Free Fire
+URL: https://generadordelettering.org/herramientas/descripcion-free-fire
+
+Edita firmas, símbolos y códigos de color; copia el texto original. La simulación no garantiza que el juego acepte los códigos.
+
+### Aesthetic Bio Maker (English)
+URL: https://generadordelettering.org/aesthetic-bio-maker
+
+Create three complete editable bios with a local template engine, choose a mood and copy the result; no AI service or account is needed.
+
 ## Páginas por estilo
 
 - Generador de Letras Góticas: https://generadordelettering.org/generador-de-letras-goticas
@@ -91,6 +111,8 @@ Recursos A4 descargables en SVG con ejercicios diferenciados de trazos básicos,
 
 ## Guías editoriales
 
+Índice: https://generadordelettering.org/blog
+
 El blog contiene artículos sobre lettering, tipografía, Unicode, nombres para videojuegos y personalización de perfiles sociales. Las fechas de modificación se actualizan únicamente cuando el contenido ha sido revisado.
 
 - https://generadordelettering.org/blog/diferencias-lettering-caligrafia-tipografia
@@ -99,10 +121,20 @@ El blog contiene artículos sobre lettering, tipografía, Unicode, nombres para 
 - https://generadordelettering.org/blog/letras-invisibles-espacios-guia-redes-sociales
 - https://generadordelettering.org/blog/fuentes-aesthetic-para-copiar-y-pegar-instagram
 
+- [Cómo comprobar letras Unicode](https://generadordelettering.org/blog/como-comprobar-letras-unicode-copiar-pegar): Compara caracteres y examina puntos de código y unidades UTF-16.
+- [Lettering digital: tres estilos paso a paso](https://generadordelettering.org/blog/lettering-digital-tres-estilos-paso-a-paso): Ejercicio práctico con tres diseños originales.
+- [Plan de práctica de lettering de siete días](https://generadordelettering.org/blog/plan-practica-lettering-siete-dias): Ejercicios originales y hojas de práctica.
+
 ## Privacidad y contacto
 
-Las conversiones principales se ejecutan en el navegador. El sitio puede usar almacenamiento local para preferencias. Los servicios publicitarios configurados por el sitio se cargan después del consentimiento indicado en la interfaz; la política vigente está en:
+Las conversiones principales se ejecutan en el navegador. El sitio puede usar almacenamiento local para preferencias. El único proveedor publicitario configurado es Google AdSense. Su script oficial se incluye en el encabezado; la gestión de consentimiento publicitario depende de la configuración y la región. La política vigente está en:
 https://generadordelettering.org/politica-de-privacidad
 
 Contacto:
 https://generadordelettering.org/contacto
+
+## Información del sitio
+
+- https://generadordelettering.org/
+- https://generadordelettering.org/sobre-nosotros
+- https://generadordelettering.org/terminos-y-condiciones

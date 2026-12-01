@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SEO } from '../components/SEO';
+import { GeoAnswerBlock } from '../components/GeoAnswerBlock';
 import { FreeFireTool, CopyButton, CharacterCount, fieldClass } from '../components/FreeFireTool';
 import { smallText } from '../data/freeFireTools';
 
@@ -15,7 +16,7 @@ export default function LetrasPequenasFreeFire() {
   ];
   const unsupported = [...new Set(Array.from(tag + nick).filter(char => /[áéíóúüñÁÉÍÓÚÜÑ]/.test(char)))];
   return <>
-    <SEO title="Letras Pequeñas para Free Fire | Superíndice y Small Caps" description="Mezcla tu nick con letras pequeñas para Free Fire. Convierte etiquetas a superíndice o Small Caps, compara cinco posiciones y copia el resultado." canonical="https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire" />
+    <SEO title="Letras Pequeñas para Free Fire | Superíndice y Small Caps" description="Mezcla tu nick con letras pequeñas para Free Fire. Convierte etiquetas a superíndice o Small Caps, compara cinco posiciones y copia el resultado." canonical="https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire" type="webapp" jsonSchema={{"@context":"https://schema.org","@type":"WebApplication","name":"Letras Pequeñas para Free Fire","url":"https://generadordelettering.org/herramientas/letras-pequenas-para-free-fire","description":"Convierte solo una etiqueta a superíndice o Small Caps y compara prefijos, sufijos y otras posiciones junto a tu apodo.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}} />
     <FreeFireTool title="Letras Pequeñas para Free Fire" intro="Conserva tu apodo y convierte solo la etiqueta a letras pequeñas. Compara prefijos, sufijos y separadores antes de copiar.">
       <section className="rounded-2xl bg-gray-50 border border-gray-200 p-4 md:p-6">
         <div className="grid md:grid-cols-2 gap-4">
@@ -31,6 +32,7 @@ export default function LetrasPequenasFreeFire() {
           <CopyButton text={nick.trim() || tag.trim() ? text : ''} label={`Copiar ${label.toLowerCase()}`} /><CharacterCount text={text} />
         </article>)}</div>
       </section>
+      <GeoAnswerBlock id="letras-pequenas-free-fire" answer="Convierte solo una etiqueta a superíndice o Small Caps y compara prefijos, sufijos y otras posiciones junto a tu apodo." limitation="No hay equivalentes Unicode para todas las letras; el juego puede rechazar algunos caracteres." />
       <section className="space-y-3 mt-8 text-gray-700">
         <h2 className="text-2xl font-bold text-gray-900">Un apodo con etiqueta pequeña</h2>
         <p>Con Luna como apodo y pro como etiqueta, el sufijo en superíndice produce Lunaᵖʳᵒ. El prefijo ofrece ᵖʳᵒLuna. Cambia a Small Caps para comparar Lunaᴘʀᴏ sin transformar el texto principal.</p>

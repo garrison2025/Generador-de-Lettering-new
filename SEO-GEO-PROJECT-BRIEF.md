@@ -1,6 +1,6 @@
 # SEO / GEO Project Brief — Generador de Lettering
 
-Updated: 2026-10-07  
+Updated: 2026-12-01  
 Production site: https://generadordelettering.org  
 Canonical standard: chenmu2024/Website-Starter-Standard
 
@@ -30,6 +30,11 @@ Operating constraints:
 | generador de nombres para Instagram | `/herramientas/generador-de-nombres-para-instagram` | protected GSC winner |
 | letras azules / cuadradas | `/herramientas/letras-azules` | protected GSC winner |
 | informational Free Fire name ideas | `/blog/mejores-nombres-insanos-free-fire` | active GSC experiment |
+
+| símbolos para Free Fire (search and combine signs) | `/herramientas/simbolos-para-free-fire` | specialized symbol workflow; not a replacement for the protected letters generator |
+| letras pequeñas para Free Fire | `/herramientas/letras-pequenas-para-free-fire` | mixed nickname and small-label workflow |
+| descripción / firma para Free Fire | `/herramientas/descripcion-free-fire` | signature and color-code editing |
+| aesthetic bio maker (English) | `/aesthetic-bio-maker` | complete editable bio generation, not a translated Spanish converter |
 
 The remaining tool, guide, and SEO landing routes keep their existing specialized intents. Do not create a second indexable page for a mere keyword variant of the same intent.
 
@@ -105,7 +110,7 @@ Schema is not used as a generic GEO hack.
 
 ## 9. International SEO
 
-Current site is Spanish-only. hreflang is N/A until a genuinely localized additional language/region is launched with market-specific keyword validation. Do not mechanically translate approved Spanish keywords.
+The site is primarily Spanish with one distinct English tool at `/aesthetic-bio-maker`. Its HTML and Open Graph language metadata must be English. Hreflang is not appropriate between these tools because they are not equivalent localized versions. Do not mechanically translate approved Spanish keywords.
 
 ## 10. Programmatic SEO
 
@@ -114,7 +119,7 @@ The small set of specialized SEO landing pages is allowed only while each route 
 ## 11. Search and AI crawler policy
 
 - Googlebot/Bing/search crawlers: public site remains crawlable.
-- Existing robots policy allows the public site and separately names GPTBot, ClaudeBot, and PerplexityBot; those directives are an owner/product-crawler policy, not an SEO requirement.
+- Existing wildcard access and GPTBot/ClaudeBot/PerplexityBot permissions are preserved. Explicit search and user-retrieval agent entries clarify the existing access, including OAI-SearchBot; AdSense crawlers are also explicitly allowed. Edge firewall/bot rules require separate live verification.
 - No instruction may describe Google-Extended as a Search ranking/indexing control.
 - No new training/product crawler restriction or permission is inferred from SEO needs; owner policy should control future changes.
 

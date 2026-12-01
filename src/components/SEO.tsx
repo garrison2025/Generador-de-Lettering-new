@@ -56,6 +56,7 @@ export function SEO({
     ? image
     : `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
   const openGraphType = type === 'article' ? 'article' : 'website';
+  const pageLanguage = currentUrl === `${siteUrl}/aesthetic-bio-maker` ? 'en' : 'es';
   const imagePath = absoluteImage.split(/[?#]/, 1)[0].toLowerCase();
   const imageMimeType =
     imagePath.endsWith('.png') ? 'image/png' :
@@ -76,6 +77,7 @@ export function SEO({
     document.head.querySelectorAll(LIVE_HEAD_SELECTOR).forEach((node) => node.remove());
 
     document.title = title;
+    document.documentElement.lang = pageLanguage;
 
     appendMeta('name', 'description', description);
     if (keywords) appendMeta('name', 'keywords', keywords);
@@ -91,7 +93,7 @@ export function SEO({
 
     appendMeta('property', 'og:type', openGraphType);
     appendMeta('property', 'og:site_name', 'Generador de Lettering');
-    appendMeta('property', 'og:locale', 'es_ES');
+    appendMeta('property', 'og:locale', pageLanguage === 'en' ? 'en_US' : 'es_ES');
     appendMeta('property', 'og:url', currentUrl);
     appendMeta('property', 'og:title', title);
     appendMeta('property', 'og:description', description);
@@ -118,6 +120,7 @@ export function SEO({
     currentUrl,
     keywords,
     openGraphType,
+    pageLanguage,
     absoluteImage,
     imageMimeType,
     publishedTime,
