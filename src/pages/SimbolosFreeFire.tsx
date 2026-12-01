@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SEO } from '../components/SEO';
+import { GeoAnswerBlock } from '../components/GeoAnswerBlock';
 import { FreeFireTool, CopyButton, CharacterCount, fieldClass, buttonClass } from '../components/FreeFireTool';
 import { SYMBOL_GROUPS } from '../data/freeFireTools';
 
@@ -17,7 +18,7 @@ export default function SimbolosFreeFire() {
     `${group.name} ${group.heading} ${group.terms} ${symbol}`.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(normalized)) }));
   const result = name ? `${DECORATIONS[decoration][1]}${name}${selected}${DECORATIONS[decoration][2]}` : selected;
   return <>
-    <SEO title="Símbolos para Free Fire para Copiar y Pegar | Coronas y Alas" description="Busca símbolos para Free Fire por categoría: coronas, corazones, alas y signos insanos. Copia uno o varios y combina tu nick en tiempo real." canonical="https://generadordelettering.org/herramientas/simbolos-para-free-fire" />
+    <SEO title="Símbolos para Free Fire para Copiar y Pegar | Coronas y Alas" description="Busca símbolos para Free Fire por categoría: coronas, corazones, alas y signos insanos. Copia uno o varios y combina tu nick en tiempo real." canonical="https://generadordelettering.org/herramientas/simbolos-para-free-fire" type="webapp" jsonSchema={{"@context":"https://schema.org","@type":"WebApplication","name":"Símbolos para Free Fire","url":"https://generadordelettering.org/herramientas/simbolos-para-free-fire","description":"Busca un signo por categoría, copia uno o varios y combínalos con tu apodo sin cambiar sus letras.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}} />
     <FreeFireTool title="Símbolos para Free Fire para Copiar y Pegar" intro="Encuentra un signo concreto, reúne varios símbolos y prueba cómo quedan alrededor de tu nombre sin cambiar sus letras.">
       <section aria-label="Combinador de símbolos" className="rounded-2xl bg-gray-50 border border-gray-200 p-4 md:p-6 mb-6">
         <label htmlFor="symbol-nick" className="block font-bold mb-2">Tu apodo</label>
@@ -44,6 +45,7 @@ export default function SimbolosFreeFire() {
           <div className="flex flex-wrap gap-3">{group.symbols.map(symbol => multiple ? <button type="button" className="rounded-xl border border-gray-300 bg-white min-w-12 p-3 text-xl" key={symbol} aria-label={`Añadir ${symbol}`} onClick={() => setSelected(value => Array.from(value + symbol).slice(0, 100).join(''))}>{symbol}</button> : <div key={symbol} className="border rounded-xl p-3"><span className="block text-2xl text-center mb-2">{symbol}</span><CopyButton text={symbol} label={`Copiar ${symbol}`} /></div>)}</div>
         </div>)}
       </section>
+      <GeoAnswerBlock id="simbolos-free-fire" answer="Busca un signo por categoría, copia uno o varios y combínalos con tu apodo sin cambiar sus letras." limitation="La representación y aceptación de caracteres depende del dispositivo y la versión del juego." />
       <section className="space-y-3 my-8 text-gray-700">
         <h2 className="text-2xl font-bold text-gray-900">Cómo combinar coronas, corazones y símbolos insanos</h2>
         <p>Para un apodo corto, escribe Luna y elige Corona: obtendrás ♛Luna♛. Si buscas un corazón para Free Fire, filtra Corazones y copia ♡. Activa la selección múltiple para reunir signos sin tener que pegarlos uno por uno.</p>

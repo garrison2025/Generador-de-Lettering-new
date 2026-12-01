@@ -467,10 +467,22 @@ function validateLlmsLinks() {
     const routes = [...source.matchAll(/https:\/\/generadordelettering\.org([^\s)\]]*)/g)]
       .map((match) => match[1] || '/');
 
+    const covered = new Set(routes);
+    for (const route of sitemapRoutes) {
+      assert(covered.has(route), `Sitemap route missing from interoperability index (${path}): ${route}`);
+    }
+
     for (const route of routes) {
       assert(!legacyRoutes.has(route), `Legacy canonical route found in ${path}: ${route}`);
       assert(sitemapRoutes.has(route), `LLM document URL is not in sitemap (${path}): ${route}`);
     }
+  }
+}
+
+function validateSearchCrawlerDeclarations() {
+  const robots = read('public/robots.txt');
+  for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Mediapartners-Google', 'Google-Display-Ads-Bot']) {
+    assert(robots.includes(`User-agent: ${agent}\nAllow: /`), `Missing explicit search/retrieval or advertising crawler policy: ${agent}`);
   }
 }
 
@@ -1632,6 +1644,7 @@ validateInternalRouteLinks();
 validateBlogLastmod();
 validateInternalLinks();
 validateLlmsLinks();
+validateSearchCrawlerDeclarations();
 validateMonetizationConfig();
 validateAdSenseContentReadiness();
 validateAdSenseToolDepth();

@@ -1,14 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { CopyButton, fieldClass, buttonClass } from '../components/FreeFireTool';
 import { generateBios, type BioStyle } from '../data/aestheticBios';
 
 export default function AestheticBioMaker() {
-  useEffect(() => {
-    document.documentElement.lang = 'en';
-    return () => { document.documentElement.lang = 'es'; };
-  }, []);
   const [name, setName] = useState('Luna');
   const [role, setRole] = useState('designer');
   const [interests, setInterests] = useState('coffee, art');
@@ -28,7 +24,7 @@ export default function AestheticBioMaker() {
     setActiveLine(0);
   }
   return <>
-    <SEO title="Aesthetic Bio Maker | Generate & Edit Complete Profile Bios" description="Generate three different aesthetic bios from your name, role and interests. Choose Coquette, Dark, Minimal or Kawaii, edit every line and copy your bio." canonical="https://generadordelettering.org/aesthetic-bio-maker" />
+    <SEO title="Aesthetic Bio Maker | Generate & Edit Complete Profile Bios" description="Generate three different aesthetic bios from your name, role and interests. Choose Coquette, Dark, Minimal or Kawaii, edit every line and copy your bio." canonical="https://generadordelettering.org/aesthetic-bio-maker" type="webapp" jsonSchema={{"@context":"https://schema.org","@type":"WebApplication","name":"Aesthetic Bio Maker","url":"https://generadordelettering.org/aesthetic-bio-maker","description":"Create three different complete bios from a name, role and interests, edit each line and copy the preferred draft.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}} />
     <div lang="en" className="max-w-5xl mx-auto px-4 py-6 md:py-10 w-full">
       <nav aria-label="Related main tool" className="text-sm text-indigo-700 mb-4"><Link to="/herramientas/generador-de-nombres-para-instagram">Instagram names & fonts (Español)</Link></nav>
       <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">Aesthetic Bio Maker</h1>
@@ -62,6 +58,11 @@ export default function AestheticBioMaker() {
           <p className="text-sm text-gray-600 mt-3">A layout guide, not an exact app screenshot. Fonts, wrapping and character limits can differ on your device. Check the pasted result in your profile editor.</p>
         </div>
       </section>}
+      <section aria-labelledby="aesthetic-bio-quick-answer" className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5 mt-8">
+        <h2 id="aesthetic-bio-quick-answer" className="font-bold text-gray-900">Quick answer</h2>
+        <p className="mt-2 text-gray-700">Create three different complete bios from a name, role and interests, edit each line and copy the preferred draft.</p>
+        <p className="mt-2 text-sm text-gray-600"><strong>Limitation:</strong> Templates are generated locally, not by an AI service; platform character limits and wrapping may vary.</p>
+      </section>
       <section className="space-y-3 my-8 text-gray-700">
         <h2 className="text-2xl font-bold text-gray-900">From details to a complete bio</h2>
         <p>For Luna, a designer who likes coffee and art, Minimal starts with “Luna / designer / coffee · art / Less noise. More meaning.” Bio 2 introduces Luna in sentences; Bio 3 highlights life off the clock. These are different messages, not three fonts applied to the same text.</p>

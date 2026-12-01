@@ -77,3 +77,7 @@ Evidence:
 Remaining:
 - source links document standard/platform facts; they do not prove in-game acceptance of a specific nickname or decorative character
 - continue observing the existing GSC experiments before revising their title/H1
+
+## December 2026: profile-tool SEO/GEO increment
+
+Scope: 36 existing sitemap routes; no new product routes, dependencies, advertising or protected title/H1/canonical changes. Complete both optional interoperability indexes, correct their advertising disclosure, explicitly preserve public search/retrieval crawler access, align English bio HTML/social metadata, add WebApplication schemas and visible direct answers/limitations to the four October profile tools. Update the project brief and add CI assertions for sitemap coverage, language, crawler declarations, and raw HTML. The accepted GSC baseline remains unchanged. L1 CI and production edge/crawler checks must be recorded separately after execution; this document does not assert that they have passed.

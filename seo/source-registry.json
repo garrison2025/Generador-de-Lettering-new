@@ -119,7 +119,9 @@
       "class": "official specification",
       "source": "https://www.unicode.org/charts/PDF/U2000.pdf",
       "owner": "Unicode Consortium",
-      "supports": ["U+200B ZERO WIDTH SPACE and U+200D ZERO WIDTH JOINER names and roles"],
+      "supports": [
+        "U+200B ZERO WIDTH SPACE and U+200D ZERO WIDTH JOINER names and roles"
+      ],
       "refresh": "when invisible-character examples change"
     },
     {
@@ -127,8 +129,22 @@
       "class": "official specification",
       "source": "https://www.unicode.org/charts/PDF/U0080.pdf",
       "owner": "Unicode Consortium",
-      "supports": ["U+00A0 NO-BREAK SPACE and its relationship to U+0020 SPACE"],
+      "supports": [
+        "U+00A0 NO-BREAK SPACE and its relationship to U+0020 SPACE"
+      ],
       "refresh": "when invisible-character examples change"
+    },
+    {
+      "id": "openai-search-crawlers",
+      "class": "official crawler documentation",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "owner": "OpenAI",
+      "supports": [
+        "OAI-SearchBot search access is independent of GPTBot training access",
+        "ChatGPT-User requests may be user initiated"
+      ],
+      "refresh": "before changing crawler policy",
+      "checked_at": "2026-12-01"
     }
   ],
   "platform_claim_policy": {

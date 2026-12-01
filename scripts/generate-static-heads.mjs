@@ -328,7 +328,10 @@ for (const page of pages) {
   fs.mkdirSync(path.dirname(output), { recursive: true });
 
   let html = makeHead(baseHtml, page.route, page.title, page.description, page.keywords, page.publishedTime, page.modifiedTime, page.image);
-  if (page.route === '/aesthetic-bio-maker') html = html.replace('<html lang="es"', '<html lang="en"');
+  if (page.route === '/aesthetic-bio-maker') {
+    html = html.replace('<html lang="es"', '<html lang="en"')
+      .replace('property="og:locale" content="es_ES"', 'property="og:locale" content="en_US"');
+  }
   html = await injectPrerenderedBody(html, page.route);
   const canonical = `${SITE}${page.route === '/' ? '/' : page.route}`;
   const expectedTitle = `<title data-rh="true">${escapeHtml(page.title)}</title>`;
