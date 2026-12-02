@@ -21,7 +21,7 @@ export default function Privacidad() {
 
         <div className="text-base text-gray-700 space-y-6 leading-relaxed">
           <p className="text-sm bg-gray-100 inline-block px-3 py-1 rounded-full font-medium text-gray-600">
-            Última actualización: 8 de octubre de 2026
+            Última actualización: 28 de noviembre de 2026
           </p>
 
           <p>
@@ -71,6 +71,8 @@ export default function Privacidad() {
             para poder mostrar correctamente la interfaz.
           </p>
 
+          <h3 className="text-xl font-bold text-gray-900">Analítica opcional</h3>
+          <p>Con tu consentimiento, Google Analytics 4 registra visitas, páginas y origen del tráfico para medir el uso del sitio, incluido el tráfico procedente de asistentes de IA. Puede utilizar cookies e información técnica del navegador. No enviamos el contenido de tus textos, diseños o archivos a esta integración. La analítica se activa únicamente tras aceptar; puedes rechazar o retirar el consentimiento mediante «Preferencias de analítica» en el pie de página. Esta elección no modifica las preferencias publicitarias de AdSense. Consulta <a className="underline" href="https://policies.google.com/privacy">la política de privacidad de Google</a>.</p>
           <h2 className="text-2xl font-bold mt-10 mb-4 text-gray-900 border-b pb-2">
             4. Publicidad de terceros
           </h2>
